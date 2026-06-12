@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plant-copilot"
+version = "0.1.0"
+description = "Agente LLM per la diagnostica industriale su dati di telemetria"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Antoni Silvio de Letteriis" }]
+dependencies = [
+    "anthropic>=0.40",
+    "psycopg[binary]>=3.1",
+    "typer>=0.9",
+    "chromadb>=0.5",
+    "pypdf>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+ui = ["streamlit>=1.35"]
+
+[project.scripts]
+copilot = "plant_copilot.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["plant_copilot*"]
+
+[tool.ruff]
+line-length = 100
